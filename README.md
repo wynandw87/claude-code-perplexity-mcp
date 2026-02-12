@@ -1,122 +1,248 @@
-# Claude Code + Perplexity MCP Server
+# Perplexity MCP Server
 
-An MCP (Model Context Protocol) server that brings Perplexity's AI-powered search, deep research, and reasoning capabilities directly into Claude Code.
+MCP server that brings Perplexity to Claude Code — AI-powered web search, deep research, reasoning, brainstorming, code review, explanations, and file analysis. All with real-time web grounding and citations. Supports Sonar, Sonar Pro, Sonar Reasoning Pro, and Sonar Deep Research models.
 
 ## Quick Start
 
-1. Clone this repository
-2. Run `npm install`
-3. Register with Claude Code:
-   ```bash
-   # macOS/Linux
-   claude mcp add -s user Perplexity -e PERPLEXITY_API_KEY="your-key" -- node /path/to/dist/index.js
+### Step 1: Get Your API Key
 
-   # Windows
-   claude mcp add -s user Perplexity -e "PERPLEXITY_API_KEY=your-key" -- node "C:\path\to\dist\index.js"
-   ```
-4. Restart Claude Code
+1. Go to [Perplexity API Settings](https://www.perplexity.ai/settings/api)
+2. Create an account or sign in
+3. Generate an API key
+4. Copy the key (you'll need it in Step 3)
 
-## Installation
+### Step 2: Install Prerequisites
 
-### Prerequisites
+- **Node.js 18+** - [Download here](https://nodejs.org/)
+- **Claude Code CLI** - [Installation guide](https://docs.anthropic.com/claude-code)
 
-- Node.js 18+
-- Claude Code CLI
-- Perplexity API key ([get one here](https://www.perplexity.ai/settings/api))
+### Step 3: Install the MCP Server
 
-### Setup Script (Recommended)
+#### 3.1 Clone the repository
 
-```bash
-# macOS/Linux
-./setup.sh YOUR_PERPLEXITY_API_KEY
-
-# Windows PowerShell
-.\setup.ps1 -ApiKey "YOUR_PERPLEXITY_API_KEY"
+```text
+git clone https://github.com/wynandw87/claude-code-perplexity-mcp.git
+cd claude-code-perplexity-mcp
 ```
 
-### Manual Installation
+#### 3.2 Install dependencies
 
-```bash
+**macOS / Linux / Windows:**
+```text
 npm install
-npm run build
-claude mcp add -s user Perplexity -e PERPLEXITY_API_KEY="your-key" -- node /path/to/dist/index.js
 ```
+
+> **Note:** Dependencies are installed and the server is built automatically in one step.
+
+#### 3.3 Register with Claude Code
+
+Choose your install scope:
+
+| Scope | Flag | Who can use it |
+|-------|------|----------------|
+| **User** (recommended) | `-s user` | You, in any project |
+| **Project** | `-s project` | Anyone who clones this repo |
+| **Local** | `-s local` | Only in current directory |
+
+Replace `YOUR_API_KEY` with your actual Perplexity API key, and use the full path to `dist/index.js`.
+
+> **Tip:** To get the full path, run this from the cloned directory:
+> - macOS/Linux: `echo "$(pwd)/dist/index.js"`
+> - Windows: `echo %cd%\dist\index.js`
+
+**macOS / Linux:**
+```text
+claude mcp add -s user Perplexity -e PERPLEXITY_API_KEY=YOUR_API_KEY -- node /full/path/to/dist/index.js
+```
+
+**Windows (CMD):**
+```text
+claude mcp add -s user Perplexity -e "PERPLEXITY_API_KEY=YOUR_API_KEY" -- node "C:\full\path\to\dist\index.js"
+```
+
+**Windows (PowerShell):**
+```text
+claude mcp add -s user Perplexity -e "PERPLEXITY_API_KEY=YOUR_API_KEY" '--' node "C:\full\path\to\dist\index.js"
+```
+
+#### Alternative: Use Setup Scripts
+
+The setup scripts handle dependency installation, building, and registration automatically.
+
+**macOS / Linux:**
+```text
+chmod +x setup.sh
+./setup.sh YOUR_API_KEY
+```
+
+**Windows (PowerShell):**
+```text
+.\setup.ps1 -ApiKey YOUR_API_KEY
+```
+
+**Or use the npm helper (if API key is set in environment):**
+```text
+export PERPLEXITY_API_KEY=YOUR_API_KEY
+npm run install:claude
+```
+
+### Step 4: Restart Claude Code
+
+Close and reopen Claude Code for the changes to take effect.
+
+### Step 5: Verify Installation
+
+```text
+claude mcp list
+```
+
+You should see `Perplexity` listed with a Connected status.
+
+---
 
 ## Features
 
-### 9 Specialized Tools
+### Search & Research
+- **Web Search** (`search_web`) - AI-powered web search with domain filtering, recency filtering, and detailed citations
+- **Deep Research** (`deep_research`) - Exhaustive multi-step research using sonar-deep-research
+- **Reasoning + Search** (`search_with_reasoning`) - Step-by-step reasoning combined with live web search
+- **Raw Search** (`search`) - Ranked search results with titles, URLs, and snippets
 
-| Tool | Trigger | Description |
-|------|---------|-------------|
-| **ask** | `perplexity:`, `ask perplexity` | Web-grounded Q&A with citations |
-| **search_web** | `perplexity search` | Web search with domain/recency filtering |
-| **deep_research** | `perplexity research` | Exhaustive multi-step deep research |
-| **search_with_reasoning** | `perplexity reason` | Reasoning + live web search |
-| **search** | `perplexity raw search` | Raw ranked search results |
-| **code_review** | `perplexity review` | Code review with web-grounded best practices |
-| **brainstorm** | `perplexity brainstorm` | Brainstorming with real-time info |
-| **explain** | `perplexity explain` | Explanations with web grounding |
-| **upload_file** | `perplexity upload` | File/image analysis |
+### Text & Analysis
+- **General Queries** (`ask`) - Web-grounded Q&A with automatic citations
+- **Brainstorming** (`brainstorm`) - Creative ideation informed by real-time web data
+- **Code Review** (`code_review`) - Code analysis with web-grounded best practices
+- **Explanations** (`explain`) - Clear concept explanations with web-grounded accuracy
+
+### Files
+- **File Upload** (`upload_file`) - Upload documents and images for analysis (text files, images)
+
+---
 
 ## Usage
 
-### Web Search with Filtering
+Once installed, use trigger phrases to invoke Perplexity:
 
-```
-perplexity search "latest React 19 features" with recency day
-perplexity search "Node.js security best practices" only from nodejs.org
-```
+| Trigger | Tool | Example |
+|---------|------|---------|
+| `use perplexity`, `ask perplexity` | Ask | "ask perplexity about quantum computing" |
+| `perplexity search`, `perplexity web search` | Web Search | "perplexity search: latest React 19 features" |
+| `perplexity research`, `perplexity deep research` | Deep Research | "perplexity deep research on Rust vs Go for microservices" |
+| `perplexity reason`, `perplexity think` | Reasoning | "perplexity reason about RSC vs traditional SSR performance" |
+| `perplexity raw search`, `perplexity search results` | Raw Search | "perplexity raw search for MCP server TypeScript examples" |
+| `perplexity review`, `have perplexity review` | Code Review | "perplexity review this function for security" |
+| `perplexity brainstorm`, `perplexity ideas` | Brainstorm | "perplexity brainstorm ideas for authentication" |
+| `perplexity explain` | Explain | "perplexity explain how WebSockets work" |
+| `perplexity upload file` | Upload File | "perplexity upload ./report.py and review it" |
+
+Or ask naturally:
+
+- *"Ask Perplexity what the latest best practices are for Next.js"*
+- *"Have Perplexity review this code for security issues"*
+- *"Brainstorm with Perplexity about scaling strategies"*
+- *"Perplexity search the web for the latest news on AI"*
+- *"Do a deep research with Perplexity on the state of WebAssembly"*
+- *"Perplexity reason through the tradeoffs of microservices vs monolith"*
+- *"Upload this CSV to Perplexity and ask it to summarize the data"*
+
+---
+
+## Tool Reference
+
+### ask
+
+Query Perplexity with web-grounded answers and citations.
 
 **Parameters:**
-- `allowed_domains` — Only include results from these domains
-- `excluded_domains` — Exclude results from these domains
-- `recency` — Filter by time: `hour`, `day`, `week`, `month`
-- `detail` — Search depth: `low`, `medium`, `high`
+- `prompt` (string, required) - The question or instruction
+- `model` (string, optional) - Model identifier (defaults to `sonar-pro`)
+- `search` (boolean, optional) - Enable web search grounding (default: `true`)
 
-### Deep Research
+### search_web
 
-```
-perplexity deep research "comparison of Rust vs Go for microservices in 2025"
-```
+Search the web with domain and recency filtering. Best-in-class AI search.
 
-Uses `sonar-deep-research` for exhaustive, multi-step investigation. Best for:
-- Literature reviews and comprehensive analysis
-- Market research and competitive analysis
-- Technical deep dives with multiple sources
+**Parameters:**
+- `query` (string, required) - The search query or question
+- `allowed_domains` (string[], optional) - Only include results from these domains (max 5)
+- `excluded_domains` (string[], optional) - Exclude these domains from search (max 5)
+- `recency` (string, optional) - `"hour"`, `"day"`, `"week"`, `"month"`
+- `detail` (string, optional) - Search depth: `"low"`, `"medium"`, `"high"`
 
-### Reasoning + Search
+### deep_research
 
-```
-perplexity reason "what are the performance implications of using React Server Components vs traditional SSR?"
-```
+Conduct exhaustive, multi-step research on a topic. May take 30-60+ seconds.
 
-Uses `sonar-reasoning-pro` for step-by-step reasoning combined with live web search.
+**Parameters:**
+- `query` (string, required) - The research question or topic to investigate
 
-### Raw Search Results
+### search_with_reasoning
 
-```
-perplexity raw search "MCP server TypeScript examples" max 20 results
-```
+Step-by-step reasoning combined with live web search.
 
-Returns structured results (title, URL, snippet) without AI synthesis.
+**Parameters:**
+- `prompt` (string, required) - The question or problem requiring deep reasoning
+- `allowed_domains` (string[], optional) - Only include results from these domains (max 5)
+- `recency` (string, optional) - `"hour"`, `"day"`, `"week"`, `"month"`
 
-### File Analysis
+### search
 
-```
-perplexity upload /path/to/file.py "review this for security issues"
-perplexity upload /path/to/screenshot.png "what does this show?"
-```
+Get raw ranked search results without AI synthesis.
 
-Supports text files and images.
+**Parameters:**
+- `query` (string, required) - The search query
+- `max_results` (integer, optional) - Number of results (1-50, default: 10)
+- `domain_filter` (string[], optional) - Filter to these domains only (max 5)
+- `recency` (string, optional) - `"hour"`, `"day"`, `"week"`, `"month"`
+
+### code_review
+
+Code review with web-grounded current best practices.
+
+**Parameters:**
+- `code` (string, required) - The code to review
+- `focus` (string, optional) - Specific focus area (e.g., "security", "performance")
+
+### brainstorm
+
+Brainstorming informed by real-time web data and current trends.
+
+**Parameters:**
+- `topic` (string, required) - The subject to brainstorm about
+- `context` (string, optional) - Additional context
+
+### explain
+
+Clear explanations with web-grounded accuracy.
+
+**Parameters:**
+- `concept` (string, required) - What to explain
+
+### upload_file
+
+Upload a document or image for analysis.
+
+**Parameters:**
+- `file_path` (string, required) - Absolute path to the file to upload
+- `query` (string, optional) - Question to ask about the file immediately after upload
+- `model` (string, optional) - Model identifier (defaults to `sonar-pro`)
+
+Supports text files (`.txt`, `.md`, `.py`, `.js`, `.ts`, `.csv`, `.json`, etc.) and images (`.png`, `.jpg`, `.gif`, `.webp`).
+
+---
 
 ## Supported Models
 
-| Model | Best For | Context |
-|-------|----------|---------|
-| `sonar` | Quick queries, summaries | 128K |
-| `sonar-pro` | Complex queries, citations (default) | 128K |
-| `sonar-reasoning-pro` | Multi-step reasoning + search | 128K |
-| `sonar-deep-research` | Exhaustive research | 128K+ |
+| Model | Best For |
+|-------|----------|
+| `sonar` | Quick queries, summaries — fast and cost-effective |
+| `sonar-pro` | Default — complex queries, citations, multi-step reasoning |
+| `sonar-reasoning-pro` | Multi-step reasoning with live web search |
+| `sonar-deep-research` | Exhaustive research, comprehensive reports |
+
+All models have 128K context windows and real-time web grounding.
+
+---
 
 ## Configuration
 
@@ -124,37 +250,107 @@ Supports text files and images.
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `PERPLEXITY_API_KEY` | Yes | — | Your Perplexity API key |
+| `PERPLEXITY_API_KEY` | Yes | — | Perplexity API key |
 | `PERPLEXITY_DEFAULT_MODEL` | No | `sonar-pro` | Default model for text tools |
-| `PERPLEXITY_TIMEOUT` | No | `60000` | Base timeout in milliseconds |
+| `PERPLEXITY_TIMEOUT` | No | `60000` | API timeout in ms |
+
+---
 
 ## How It Works
 
-This server connects to Claude Code via the Model Context Protocol (MCP) using stdio transport. It translates Claude Code tool calls into Perplexity API requests (Chat Completions and Search APIs), processes responses with citations, and returns structured results.
+This MCP server uses the Perplexity REST API directly (Chat Completions and Search endpoints) with native `fetch`. No SDK dependency — just `@modelcontextprotocol/sdk` and `zod`. It connects to Claude Code via stdio transport.
 
-```
-Claude Code <--stdio--> MCP Server <--HTTPS--> Perplexity API
-```
+**Tools provided:**
+| Tool | API | Default Model |
+|------|-----|---------------|
+| `ask` | Chat Completions | Configurable (`sonar-pro`) |
+| `search_web` | Chat Completions + domain/recency filters | `sonar-pro` |
+| `deep_research` | Chat Completions | `sonar-deep-research` |
+| `search_with_reasoning` | Chat Completions | `sonar-reasoning-pro` |
+| `search` | Search API | — |
+| `code_review` | Chat Completions | `sonar-pro` |
+| `brainstorm` | Chat Completions | `sonar-pro` |
+| `explain` | Chat Completions | `sonar` |
+| `upload_file` | Chat Completions (inline/vision) | Configurable (`sonar-pro`) |
+
+---
 
 ## Development
 
-```bash
-npm run dev      # Run in development mode
-npm run build    # Compile TypeScript
-npm start        # Run production build
+```text
+npm run dev      # Development mode with hot-reloading
+npm run build    # Build for production
+npm start        # Start production server
 ```
 
 ## Troubleshooting
 
-### "Perplexity API key not configured"
-Set the `PERPLEXITY_API_KEY` environment variable when adding the MCP server.
+### Fix API Key
 
-### "Request timeout"
-Increase the timeout: set `PERPLEXITY_TIMEOUT` to a higher value (e.g., `120000` for 2 minutes).
+If you entered the wrong API key, remove and reinstall:
 
-### Deep research takes too long
-`sonar-deep-research` can take 30-60+ seconds for comprehensive research. This is expected.
+```text
+claude mcp remove Perplexity
+```
+
+Then reinstall using the command from Step 3.3 above (use the same scope you originally installed with).
+
+### MCP Server Not Showing Up
+
+Check if the server is installed:
+
+```text
+claude mcp list
+```
+
+If not listed, follow Step 3 to install it.
+
+### Server Won't Start
+
+1. **Verify your API key** is valid at [Perplexity API Settings](https://www.perplexity.ai/settings/api)
+
+2. **Check Node.js version** (needs 18+):
+   ```text
+   node --version
+   ```
+
+3. **Ensure the server was built:**
+   ```text
+   npm run build
+   ```
+
+### Connection Errors
+
+1. **Check that `dist/index.js` exists** — if not, run `npm run build`
+2. **Verify the path is absolute** in your `claude mcp add` command
+3. **Restart Claude Code** after any configuration changes
+
+### Timeout Errors
+
+- Deep research uses 5x base timeout — it's expected to take longer
+- Reasoning and search tools use 3x base timeout
+- Increase `PERPLEXITY_TIMEOUT` environment variable for slow connections
+
+### Deep Research Takes Too Long
+
+`sonar-deep-research` can take 30-60+ seconds for comprehensive research. This is normal — it's doing multi-step investigation across many sources.
+
+### View Current Configuration
+
+```text
+claude mcp list
+```
+
+---
+
+## Contributing
+
+Pull requests welcome! Please keep it simple and beginner-friendly.
 
 ## License
 
 MIT
+
+---
+
+Made for the Claude Code community
