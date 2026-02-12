@@ -9,7 +9,6 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
     "prepare": "npm run build",
     "postinstall": "node scripts/postinstall.js",
@@ -51,7 +50,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   }
 }
