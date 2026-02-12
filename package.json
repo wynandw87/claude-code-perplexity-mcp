@@ -1,0 +1,57 @@
+{
+  "name": "perplexity-mcp-server",
+  "version": "1.0.0",
+  "description": "Perplexity MCP server providing AI-powered web search, deep research, reasoning, and real-time information for Claude Code",
+  "main": "dist/index.js",
+  "bin": {
+    "perplexity-mcp-server": "dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "prepare": "npm run build",
+    "postinstall": "node scripts/postinstall.js",
+    "install:claude": "node scripts/install-claude-code.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "perplexity",
+    "sonar",
+    "ai",
+    "claude-code",
+    "llm",
+    "web-search",
+    "deep-research",
+    "ai-assistant"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wynandw87/claude-code-perplexity-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wynandw87/claude-code-perplexity-mcp/issues"
+  },
+  "homepage": "https://github.com/wynandw87/claude-code-perplexity-mcp#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
